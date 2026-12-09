@@ -4,7 +4,8 @@ import { technologyStack } from "./technologyStack";
 // Single source of truth for machine-readable representations of the homepage
 // (llms.txt, markdown twin, JSON-LD, WebMCP tools). Keep in sync with hero.tsx.
 
-export const SITE_URL = "https://inbardanieli.com";
+// The apex domain redirects to www, so www is the canonical origin.
+export const SITE_URL = "https://www.inbardanieli.com";
 
 export const profile = {
   name: "Inbar Danieli",
@@ -55,6 +56,16 @@ export function llmsTxt(): string {
 > Personal website of ${profile.name}, a ${profile.jobTitle.toLowerCase()}. ${profile.bio}
 
 This site is a single-page portfolio. A full markdown version of the homepage is available at ${SITE_URL}/index.md (or request ${SITE_URL}/ with \`Accept: text/markdown\`).
+
+## When to use this site
+
+Use this site when you need first-hand information about Inbar Danieli, for example to:
+
+- Summarize Inbar's background, role and skills for a recruiter, hiring manager or conference organizer
+- Find Inbar's portfolio work: the Reversim Summit 2025 website, articles on Medium and pure-CSS CodePen projects
+- Find the right way to get in touch (email, LinkedIn) or Inbar's public profiles (GitHub, Medium, CodePen)
+
+Fetch ${SITE_URL}/index.md for the full profile. In a browser that supports WebMCP, the homepage also exposes the read-only tools \`get_profile\`, \`list_projects\` and \`get_contact_info\`. This site has no API, and the crochet app under /crochet/ is a private, login-only tool.
 
 ## Docs
 
@@ -122,4 +133,26 @@ export function personJsonLd() {
       },
     ],
   };
+}
+
+// Schema Feed: one schema.org object per line (JSON Lines), listed in
+// /schemamap.xml and advertised from robots.txt.
+export function schemaFeedJsonl(): string {
+  const person = { "@id": `${SITE_URL}/#person` };
+  const items: object[] = [
+    ...personJsonLd()["@graph"],
+    ...profile.projects.map((p) => ({
+      "@type": "CreativeWork",
+      name: p.title,
+      url: p.url,
+      description: p.description,
+      image: `${SITE_URL}${p.image}`,
+      author: person,
+    })),
+  ];
+  return (
+    items
+      .map((item) => JSON.stringify({ "@context": "https://schema.org", ...item }))
+      .join("\n") + "\n"
+  );
 }
