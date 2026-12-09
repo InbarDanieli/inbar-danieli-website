@@ -6,6 +6,7 @@ export type TFieldType =
   | "password"
   | "text"
   | "select"
+  | "yarn-select"
   | "number"
   | "file"
   | "textarea"

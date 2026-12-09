@@ -16,13 +16,19 @@ export async function GET(request: NextRequest) {
     const userId = await getCurrentUserId();
     const options: PaginateOptions = { sort: { createdAt: -1 } };
     const { page, limit, skip } = getPaginationParams(request, options);
+    const search = request.nextUrl.searchParams.get("search") || "";
+
+    const filter = {
+      userId,
+      ...(search ? { name: { $regex: search, $options: "i" } } : {}),
+    };
 
     const result = await paginate({
       page,
       limit,
       skip,
       model: Yarn,
-      filter: { userId },
+      filter,
       options,
     });
 

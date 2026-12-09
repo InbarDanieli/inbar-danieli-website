@@ -4,6 +4,7 @@ import { IImageScheme } from "./yarn.types";
 
 export type FormFieldValue =
   | string
+  | string[]
   | number
   | File
   | null

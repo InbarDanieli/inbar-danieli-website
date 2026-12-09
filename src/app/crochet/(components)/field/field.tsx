@@ -14,6 +14,7 @@ import PatternContentField from "../patternContent/patternContent";
 import SelectField from "../selectField/selectField";
 import TextareaField from "../textareaField/textareaField";
 import styles from "./field.module.scss";
+import AsyncSelect from "../asyncSelect/asyncSelect";
 
 export default function Field({
   label,
@@ -59,6 +60,34 @@ export default function Field({
             error={!!error}
             options={options}
             label={label}
+          />
+        );
+
+      case "yarn-select":
+        return (
+          <AsyncSelect
+            pageSize={5}
+            scrollThreshold={40}
+            isMulti={true}
+            id="yarns"
+            name="yarns"
+            value={value as string[]} // string[]
+            apiPath="/api/yarns"
+            getOptionLabel={(yarn) => yarn.name}
+            getOptionValue={(yarn) => yarn._id}
+            renderOption={(yarn) => (
+              <div style={{ display: "flex", gap: "8px" }}>
+                <span>{yarn.name}</span>
+                <small>({yarn.brand})</small>
+              </div>
+            )}
+            renderSelectedOption={(yarn) => yarn.name} // optional: customize selected chips
+            onChange={(options) => {
+              // options is T[] for multi-select
+              const ids = options.map((o) => o._id);
+              onChange?.(ids as string[]);
+            }}
+            placeholder="Select yarns..."
           />
         );
 

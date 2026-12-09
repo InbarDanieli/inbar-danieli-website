@@ -41,7 +41,7 @@ export const formFields: IPatternFields[] = [
   {
     name: "yarns",
     label: "Yarns",
-    type: "select",
+    type: "yarn-select",
     gridColumn: "full",
     // required: true,
   },
