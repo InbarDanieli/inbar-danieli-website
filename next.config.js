@@ -1,4 +1,22 @@
 module.exports = {
+  async headers() {
+    return [
+      {
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value: [
+              '</index.md>; rel="alternate"; type="text/markdown"',
+              '</llms.txt>; rel="describedby"; type="text/plain"',
+              '</sitemap.xml>; rel="sitemap"; type="application/xml"',
+            ].join(", "),
+          },
+          { key: "Vary", value: "Accept" },
+        ],
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {

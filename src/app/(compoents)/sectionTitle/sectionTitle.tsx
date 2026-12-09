@@ -10,7 +10,7 @@ export default function SectionTitle({
   return (
     <div className={styles["section-title-wrapper"]}>
       <h2>{title}</h2>
-      {description && <h5>{description}</h5>}
+      {description && <p className="text-h5">{description}</p>}
     </div>
   );
 }

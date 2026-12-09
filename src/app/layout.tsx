@@ -4,6 +4,7 @@ import "./(styles)/globals.scss";
 import LightIcon from "./(images)/favicon-light.png";
 import DarkIcon from "./(images)/favicon-dark.png";
 import Header from "./(compoents)/header/header";
+import { SITE_URL, profile } from "./(helpers)/profile";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,8 +17,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Inbar Danieli",
-  description: "Inbar Danieli's personal website",
+  description: `Inbar Danieli's personal website. ${profile.jobTitle}: ${profile.bio}`,
+  authors: [{ name: profile.name, url: SITE_URL }],
+  alternates: {
+    canonical: "/",
+    types: { "text/markdown": "/index.md" },
+  },
+  openGraph: {
+    type: "profile",
+    url: "/",
+    siteName: profile.name,
+    title: `${profile.name} - ${profile.jobTitle}`,
+    description: profile.bio,
+    images: [{ url: "/inbar-danieli.png", alt: profile.name }],
+  },
   icons: {
     icon: [
       {

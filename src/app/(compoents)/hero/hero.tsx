@@ -56,7 +56,7 @@ export default function Hero() {
         height={160}
       />
       <h1>Inbar Danieli</h1>
-      <h4 className="font-semibold">Software Developer</h4>
+      <p className="text-h4 font-semibold">Software Developer</p>
       <div className={styles.socials}>
         {socials.map((social) => (
           <a
@@ -71,11 +71,11 @@ export default function Hero() {
           </a>
         ))}
       </div>
-      <h5 className="text-center">
+      <p className="text-h5 text-center">
         Software developer and open source contributor. A self-learner, always
         eager to explore new technologies, and continuously improve my skills.
         CSS enthusiast and responsible for developing the Reversim 2025 website.
-      </h5>
+      </p>
     </div>
   );
 }

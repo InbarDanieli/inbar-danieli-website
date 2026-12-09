@@ -24,7 +24,9 @@ export default function Projects() {
                 height={200}
               />
               <div className={styles["project-info"]}>
-                <h4 className={styles["project-title"]}>{project.title}</h4>
+                <h3 className={`${styles["project-title"]} text-h4`}>
+                  {project.title}
+                </h3>
                 <p className={styles["project-description"]}>
                   {project.description}
                 </p>

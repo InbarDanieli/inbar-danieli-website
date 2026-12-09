@@ -1,8 +1,39 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
+function wantsMarkdown(request: NextRequest) {
+  const accept = request.headers.get("accept") || "";
+  return accept.includes("text/markdown");
+}
+
+// Markdown content negotiation for AI agents (Accept: text/markdown).
+// The homepage has a markdown twin at /index.md; every other non-crochet,
+// extension-less path is a 404 on this site, so answer with a markdown 404.
+// If you add new public pages, give them a markdown twin or allow them here.
+function markdownResponse(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  const url = request.nextUrl.clone();
+  url.search = "";
+  if (pathname === "/") {
+    url.pathname = "/index.md";
+    return NextResponse.rewrite(url);
+  }
+  url.pathname = "/not-found.md";
+  const headers = new Headers(request.headers);
+  headers.set("x-original-path", pathname);
+  return NextResponse.rewrite(url, { request: { headers } });
+}
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (!pathname.startsWith("/crochet")) {
+    const hasExtension = /\.[^/]+$/.test(pathname);
+    if (!hasExtension && wantsMarkdown(request)) {
+      return markdownResponse(request);
+    }
+    return NextResponse.next();
+  }
 
   // Public routes that don't require authentication
   const isPublicRoute =
@@ -42,5 +73,6 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/crochet/:path*"],
+  // Everything except Next internals and API routes
+  matcher: ["/((?!_next/|api/).*)"],
 };
