@@ -12,7 +12,7 @@ module.exports = {
               '</sitemap.xml>; rel="sitemap"; type="application/xml"',
             ].join(", "),
           },
-          { key: "Vary", value: "Accept" },
+          { key: "Vary", value: "Accept, User-Agent" },
         ],
       },
     ];

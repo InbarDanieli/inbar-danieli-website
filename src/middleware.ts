@@ -1,9 +1,16 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
+// AI agents that fetch a page on behalf of a person.
+const AI_FETCHER_UA =
+  /ChatGPT-User|Claude-User|Claude-Web|Perplexity-User|MistralAI-User|DuckAssistBot/i;
+
 function wantsMarkdown(request: NextRequest) {
   const accept = request.headers.get("accept") || "";
-  return accept.includes("text/markdown");
+  if (accept.includes("text/markdown")) return true;
+  // AI fetchers that don't explicitly ask for HTML (e.g. Accept: */*)
+  const userAgent = request.headers.get("user-agent") || "";
+  return AI_FETCHER_UA.test(userAgent) && !accept.includes("text/html");
 }
 
 // Markdown content negotiation for AI agents (Accept: text/markdown).
